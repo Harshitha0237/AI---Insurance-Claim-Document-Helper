@@ -1,0 +1,143 @@
+2026-07-15 20:09:41,580 - app - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:09:41,590 - app - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:09:41,665 - app - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:09:41,829 - app - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:09:41,901 - app - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:09:42,159 - app - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:12:16,511 - __main__ - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:12:16,535 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.43.77:5000
+2026-07-15 20:12:16,536 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-07-15 20:12:16,561 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2026-07-15 20:12:17,912 - __main__ - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:12:17,920 - werkzeug - WARNING -  * Debugger is active!
+2026-07-15 20:12:17,923 - werkzeug - INFO -  * Debugger PIN: 107-428-507
+2026-07-15 20:12:40,637 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:12:40] "GET / HTTP/1.1" 200 -
+2026-07-15 20:12:40,721 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:12:40] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-15 20:12:40,731 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:12:40] "GET /static/js/main.js HTTP/1.1" 200 -
+2026-07-15 20:12:41,064 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:12:41] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-15 20:13:48,161 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:13:48] "GET /register HTTP/1.1" 200 -
+2026-07-15 20:13:48,196 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:13:48] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:13:51,359 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:13:51] "GET /login HTTP/1.1" 200 -
+2026-07-15 20:13:51,382 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:13:51] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:13:53,605 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:13:53] "GET /register HTTP/1.1" 200 -
+2026-07-15 20:13:53,631 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:13:53] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:15:03,778 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:03] "[32mPOST /register HTTP/1.1[0m" 302 -
+2026-07-15 20:15:03,790 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:03] "GET /login HTTP/1.1" 200 -
+2026-07-15 20:15:03,836 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:03] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:15:25,824 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:25] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-07-15 20:15:25,871 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:25] "GET /dashboard HTTP/1.1" 200 -
+2026-07-15 20:15:25,920 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:25] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:15:25,922 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:25] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:15:34,887 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:34] "GET /chatbot HTTP/1.1" 200 -
+2026-07-15 20:15:34,946 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:34] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:15:34,949 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:34] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:15:46,658 - services.groq_service - ERROR - Error initializing Groq client: Client.__init__() got an unexpected keyword argument 'proxies'
+2026-07-15 20:15:46,659 - services.groq_service - WARNING - Groq API key not set or invalid. Returning fallback response.
+2026-07-15 20:15:46,675 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:46] "POST /chatbot/send HTTP/1.1" 200 -
+2026-07-15 20:15:46,688 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:46] "[33mGET /static/images/user-avatar.png HTTP/1.1[0m" 404 -
+2026-07-15 20:15:46,691 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:15:46] "[33mGET /static/images/bot-avatar.png HTTP/1.1[0m" 404 -
+2026-07-15 20:16:05,865 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\AppData\\Roaming\\Python\\Python311\\site-packages\\jinja2\\environment.py', reloading
+2026-07-15 20:16:05,901 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\AppData\\Roaming\\Python\\Python311\\site-packages\\jinja2\\loaders.py', reloading
+2026-07-15 20:16:05,953 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:05] "[35m[1mGET /upload HTTP/1.1[0m" 500 -
+2026-07-15 20:16:06,027 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:06] "GET /upload?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-07-15 20:16:06,054 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:06] "GET /upload?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-07-15 20:16:06,102 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:06] "GET /upload?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-07-15 20:16:06,126 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:06] "[36mGET /upload?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-07-15 20:16:06,918 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2026-07-15 20:16:08,226 - __main__ - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:16:08,233 - werkzeug - WARNING -  * Debugger is active!
+2026-07-15 20:16:08,236 - werkzeug - INFO -  * Debugger PIN: 107-428-507
+2026-07-15 20:16:14,449 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:14] "[35m[1mGET /checklist HTTP/1.1[0m" 500 -
+2026-07-15 20:16:14,539 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:14] "GET /checklist?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-07-15 20:16:14,541 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:14] "GET /checklist?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-07-15 20:16:14,568 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:14] "GET /checklist?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-07-15 20:16:14,585 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:14] "[36mGET /checklist?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-07-15 20:16:20,163 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:20] "[35m[1mGET /admin HTTP/1.1[0m" 500 -
+2026-07-15 20:16:20,226 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:20] "GET /admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-07-15 20:16:20,227 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:20] "GET /admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-07-15 20:16:20,241 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:20] "GET /admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-07-15 20:16:20,271 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:20] "[36mGET /admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-07-15 20:16:23,381 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:23] "GET /profile HTTP/1.1" 200 -
+2026-07-15 20:16:23,428 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:23] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:16:23,429 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:16:23] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:18:47,336 - __main__ - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:18:47,357 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.43.77:5000
+2026-07-15 20:18:47,357 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-07-15 20:18:47,371 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2026-07-15 20:18:48,724 - __main__ - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 20:18:48,733 - werkzeug - WARNING -  * Debugger is active!
+2026-07-15 20:18:48,735 - werkzeug - INFO -  * Debugger PIN: 107-428-507
+2026-07-15 20:19:00,975 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:00] "GET / HTTP/1.1" 200 -
+2026-07-15 20:19:01,054 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:01] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:19:01,067 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:01] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:19:35,546 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:35] "[32mGET /register HTTP/1.1[0m" 302 -
+2026-07-15 20:19:35,621 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:35] "GET /dashboard HTTP/1.1" 200 -
+2026-07-15 20:19:35,669 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:35] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:19:35,670 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:35] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:19:41,040 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:41] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-07-15 20:19:41,056 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:41] "GET /login HTTP/1.1" 200 -
+2026-07-15 20:19:41,103 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:41] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:19:44,221 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:44] "GET /register HTTP/1.1" 200 -
+2026-07-15 20:19:44,253 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:19:44] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:21:04,957 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:04] "[32mPOST /register HTTP/1.1[0m" 302 -
+2026-07-15 20:21:04,973 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:04] "GET /login HTTP/1.1" 200 -
+2026-07-15 20:21:05,058 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:05] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:21:33,942 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:33] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-07-15 20:21:33,958 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:33] "GET /dashboard HTTP/1.1" 200 -
+2026-07-15 20:21:34,005 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:34] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:21:34,007 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:34] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:21:59,402 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:59] "GET /chatbot HTTP/1.1" 200 -
+2026-07-15 20:21:59,462 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:59] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:21:59,463 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:21:59] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:22:14,204 - services.groq_service - ERROR - Error initializing Groq client: Client.__init__() got an unexpected keyword argument 'proxies'
+2026-07-15 20:22:14,204 - services.groq_service - WARNING - Groq API key not set or invalid. Returning fallback response.
+2026-07-15 20:22:14,224 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:22:14] "POST /chatbot/send HTTP/1.1" 200 -
+2026-07-15 20:22:14,228 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:22:14] "[33mGET /static/images/user-avatar.png HTTP/1.1[0m" 404 -
+2026-07-15 20:22:14,244 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:22:14] "[33mGET /static/images/bot-avatar.png HTTP/1.1[0m" 404 -
+2026-07-15 20:22:36,513 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:22:36] "GET /checklist HTTP/1.1" 200 -
+2026-07-15 20:22:36,572 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:22:36] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:22:36,574 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:22:36] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:23:05,394 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:23:05] "GET /upload HTTP/1.1" 200 -
+2026-07-15 20:23:05,452 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:23:05] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:23:05,488 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:23:05] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:23:23,436 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:23:23] "GET /admin HTTP/1.1" 200 -
+2026-07-15 20:23:23,478 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:23:23] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:23:23,485 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:23:23] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:23:23,496 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:23:23] "GET /admin/feedback-stats HTTP/1.1" 200 -
+2026-07-15 20:24:07,022 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:24:07] "GET / HTTP/1.1" 200 -
+2026-07-15 20:24:07,041 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:24:07] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-15 20:24:07,279 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:24:07] "GET /static/js/main.js HTTP/1.1" 200 -
+2026-07-15 20:24:08,493 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:24:08] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-15 20:32:09,993 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:32:09] "GET /dashboard HTTP/1.1" 200 -
+2026-07-15 20:32:10,024 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:32:10] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 20:32:10,025 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:32:10] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-07-15 20:34:40,961 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:34:40] "GET /register HTTP/1.1" 200 -
+2026-07-15 20:34:41,181 - werkzeug - INFO - 127.0.0.1 - - [15/Jul/2026 20:34:41] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 21:14:24,405 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\app.py', reloading
+2026-07-15 21:14:24,409 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\config.py', reloading
+2026-07-15 21:14:24,418 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\database\\db.py', reloading
+2026-07-15 21:14:24,440 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\models\\claim.py', reloading
+2026-07-15 21:14:24,444 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\models\\history.py', reloading
+2026-07-15 21:14:24,449 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\models\\user.py', reloading
+2026-07-15 21:14:24,521 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\routes\\auth.py', reloading
+2026-07-15 21:14:24,524 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\routes\\chatbot.py', reloading
+2026-07-15 21:14:24,527 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\routes\\checklist.py', reloading
+2026-07-15 21:14:24,530 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\routes\\dashboard.py', reloading
+2026-07-15 21:14:24,535 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\routes\\upload.py', reloading
+2026-07-15 21:14:24,560 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\services\\checklist_service.py', reloading
+2026-07-15 21:14:24,564 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\services\\groq_service.py', reloading
+2026-07-15 21:14:24,568 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\services\\insurance_service.py', reloading
+2026-07-15 21:14:24,572 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\services\\pdf_service.py', reloading
+2026-07-15 21:14:24,575 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\services\\prompt_builder.py', reloading
+2026-07-15 21:14:24,579 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\services\\voice_service.py', reloading
+2026-07-15 21:14:24,612 - werkzeug - INFO -  * Detected change in 'C:\\Users\\rafi1\\.gemini\\antigravity-ide\\scratch\\insurance-ai\\tests\\test_app.py', reloading
+2026-07-15 21:14:26,150 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2026-07-15 21:14:28,272 - __main__ - INFO - SQLite Database initialized successfully and tables verified.
+2026-07-15 21:14:28,281 - werkzeug - WARNING -  * Debugger is active!
+2026-07-15 21:14:28,286 - werkzeug - INFO -  * Debugger PIN: 107-428-507

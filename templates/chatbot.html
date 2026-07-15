@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - ClaimBuddy</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-halved"></i>
+                <span>ClaimBuddy</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="{{ url_for('dashboard.index') }}" class="sidebar-link">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('chatbot.index') }}" class="sidebar-link active">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>AI Chatbot</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('checklist.index') }}" class="sidebar-link">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Checklists</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('upload.index') }}" class="sidebar-link">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Document Auditor</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('auth.profile') }}" class="sidebar-link">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Profile Settings</span>
+                    </a>
+                </li>
+                {% if session.get('user_role') == 'admin' %}
+                    <li class="mt-3 border-top pt-2">
+                        <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link">
+                            <i class="fas fa-user-shield text-danger"></i>
+                            <span class="text-danger fw-bold">Admin Portal</span>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+            
+            <div class="sidebar-footer">
+                <a href="{{ url_for('auth.logout') }}" class="sidebar-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Panel Content -->
+        <main class="app-content">
+            
+            <!-- Global Header -->
+            <header class="app-navbar">
+                <div class="d-flex align-items-center gap-3">
+                    <h5 class="m-0 fw-bold text-dark">AI claims Companion</h5>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">Llama 3.3 Active</span>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <a href="{{ url_for('chatbot.export_pdf') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                        <i class="fas fa-file-pdf"></i> Export Transcript
+                    </a>
+                    
+                    <form action="{{ url_for('chatbot.clear_history') }}" method="POST" onsubmit="return confirm('Clear entire conversation?');" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                            <i class="fas fa-trash-alt"></i> Clear Chat
+                        </button>
+                    </form>
+                    
+                    <button class="theme-toggle-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i> <span>Dark Mode</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Chat View Area -->
+            <div class="content-body container-fluid px-4 py-3">
+                <div class="chat-container">
+                    
+                    <!-- Chat logs listing -->
+                    <div class="chat-messages" id="chatMessages">
+                        
+                        <!-- Initial Bot welcome greeting -->
+                        <div class="chat-bubble-container bot">
+                            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712038.png" class="chat-avatar" alt="Bot">
+                            <div class="chat-bubble">
+                                <h5 class="text-primary mb-2">Hello, I'm ClaimBuddy!</h5>
+                                <p>I am your Generative AI assistant specializing in health insurance policies and claim audit compliance. Ask me anything about:</p>
+                                <ul>
+                                    <li><b>Cashless claims</b> vs. <b>Reimbursement</b> processing</li>
+                                    <li>Understanding <b>Co-payments, Deductibles,</b> and <b>Waiting periods</b></li>
+                                    <li>Auditing pre-authorization or hospital bills for compliance errors</li>
+                                </ul>
+                                <small class="text-muted italic">Note: I only answer questions relating to healthcare insurance policies.</small>
+                            </div>
+                        </div>
+
+                        <!-- DB Loaded Conversation History -->
+                        {% for chat in histories %}
+                            <!-- User Message -->
+                            <div class="chat-bubble-container user">
+                                <img src="https://cdn-icons-png.flaticon.com/512/3177/3177440.png" class="chat-avatar" alt="User">
+                                <div class="chat-bubble">
+                                    <p>{{ chat.question }}</p>
+                                    <span class="chat-feedback-trigger text-white opacity-75" onclick="confirmDeleteChat({{ chat.id }})">
+                                        <i class="fas fa-times-circle"></i> delete
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Bot Response -->
+                            <div class="chat-bubble-container bot">
+                                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712038.png" class="chat-avatar" alt="Bot">
+                                <div class="chat-bubble">
+                                    <p>{{ chat.answer | safe }}</p>
+                                    <div class="d-flex gap-3 mt-2 border-top pt-2" style="font-size: 0.75rem;">
+                                        <a href="#" class="text-muted text-decoration-none" onclick="event.preventDefault(); speakText(`{{ chat.answer | replace('\"', '\\\"') | replace('\n', ' ') }}`);">
+                                            <i class="fas fa-volume-up"></i> Speak
+                                        </a>
+                                        <a href="#" class="text-muted text-decoration-none" onclick="event.preventDefault(); showFeedbackForm(this.closest('.chat-bubble'), {{ chat.id }});">
+                                            <i class="fas fa-thumbs-up"></i> Rate response
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Chat Message Input panel -->
+                    <div class="chat-input-area border-top">
+                        
+                        <!-- Configuration rows: Translation & File context injector -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-3">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-light text-muted"><i class="fas fa-language"></i></span>
+                                    <select class="form-select text-muted" id="languageSelect">
+                                        <option value="en" selected>English</option>
+                                        <option value="hi">Hindi (हिन्दी)</option>
+                                        <option value="te">Telugu (తెలుగు)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-light text-muted"><i class="fas fa-file-invoice"></i> Inject Context</span>
+                                    <select class="form-select text-muted" id="activeDocSelect">
+                                        <option value="" selected>-- Select audited document (Optional) --</option>
+                                        {% for doc in docs %}
+                                            <option value="{{ doc.id }}">{{ doc.filename }} (Audited on {{ doc.uploaded_at.strftime('%m-%d') }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Typing form wrapper -->
+                        <form id="chatForm">
+                            <div class="chat-input-wrapper">
+                                <input type="text" class="chat-input" id="chatInput" placeholder="Ask about room rent limits, waiting periods, pre-auth forms..." required autocomplete="off">
+                                <div class="chat-input-buttons">
+                                    <button type="button" class="chat-btn" id="micBtn" title="Speak to chatbot">
+                                        <i class="fas fa-microphone"></i>
+                                    </button>
+                                    <button type="submit" class="chat-btn send-btn" title="Send message">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script assets -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

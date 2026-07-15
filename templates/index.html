@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClaimBuddy - AI Insurance Claim Assistant</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Understand health insurance policies, analyze claim documents, audit bills, and generate checklists instantly using GenAI.">
+    <meta name="keywords" content="health insurance, AI claim assistant, cashless claim, medical reimbursement">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="hero-gradient">
+
+    <!-- Global Navigation -->
+    <nav class="navbar navbar-expand-lg app-navbar px-4 sticky-top border-bottom bg-white">
+        <div class="container-fluid">
+            <a class="navbar-brand sidebar-brand m-0" href="{{ url_for('index') }}">
+                <i class="fas fa-shield-halved text-primary"></i>
+                <span class="text-dark">ClaimBuddy</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="landingNav">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="#compare">Compare Policies</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <button class="theme-toggle-btn" id="themeToggle">
+                            <i class="fas fa-moon"></i> <span>Dark Mode</span>
+                        </button>
+                    </li>
+                    {% if session.get('user_id') %}
+                        <li class="nav-item"><a class="btn btn-primary px-4 rounded-pill" href="{{ url_for('dashboard.index') }}">Go to Dashboard</a></li>
+                    {% else: %}
+                        <li class="nav-item"><a class="btn btn-outline-primary px-4 rounded-pill" href="{{ url_for('auth.login') }}">Login</a></li>
+                        <li class="nav-item"><a class="btn btn-primary px-4 rounded-pill" href="{{ url_for('auth.register') }}">Get Started</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Display Flash Messages -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+                        <i class="fas fa-info-circle me-2"></i> {{ msg }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Error Codes Layout Handler -->
+    {% if error_code %}
+        <div class="container my-5 text-center animate-fade-in">
+            <h1 class="display-1 text-primary fw-extrabold">{{ error_code }}</h1>
+            <p class="lead text-muted">{{ error_message }}</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary rounded-pill px-5">Back to Safety</a>
+        </div>
+    {% else %}
+        <!-- Hero Section -->
+        <header class="container my-5 py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 animate-fade-in">
+                    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3 fw-semibold">Llama 3.3 70B AI Integration</span>
+                    <h1 class="display-4 fw-extrabold text-dark lh-sm">
+                        Navigate Health Claims <br>
+                        <span class="gradient-text">Without the Headache</span>
+                    </h1>
+                    <p class="lead text-muted my-4">
+                        ClaimBuddy is your intelligent partner for healthcare policies. Upload bills, analyze pre-authorization drafts, compare coverage options, and get instant guidance.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg rounded-pill px-4">Create Free Account</a>
+                        <a href="#compare" class="btn btn-outline-secondary btn-lg rounded-pill px-4">Compare Plans</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center animate-fade-in">
+                    <!-- Premium Graphic representation using CSS & Icons -->
+                    <div class="position-relative d-inline-block">
+                        <div class="bg-primary opacity-10 rounded-circle position-absolute start-50 top-50 translate-middle" style="width: 320px; height: 320px; filter: blur(50px);"></div>
+                        <div class="p-5 bg-white rounded-5 shadow-lg border text-start position-relative" style="max-width: 480px; transform: rotate(-2deg);">
+                            <div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+                                <i class="fas fa-robot text-primary fs-3"></i>
+                                <div>
+                                    <h6 class="m-0 fw-bold">ClaimBuddy Auditor</h6>
+                                    <small class="text-success"><i class="fas fa-circle fs-8"></i> Live compliance evaluation</small>
+                                </div>
+                            </div>
+                            <p class="small text-muted">"Reviewing discharge bill for POL-9988..."</p>
+                            <div class="bg-light p-3 rounded-3 mb-3 border-start border-3 border-warning">
+                                <strong class="text-warning small"><i class="fas fa-exclamation-triangle"></i> Review Warning</strong>
+                                <p class="small m-0 text-dark">Billing invoice is missing treating doctor signature stamp. Claim may be rejected by insurer.</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-success-subtle text-success">OCR Process Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <section class="bg-white border-top border-bottom py-5">
+            <div class="container">
+                <div class="row text-center g-4">
+                    <div class="col-md-3">
+                        <h2 class="fw-bold text-primary">99.8%</h2>
+                        <p class="text-muted small uppercase">AI Processing Accuracy</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h2 class="fw-bold text-primary">15 min</h2>
+                        <p class="text-muted small uppercase">Average Audit Speed</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h2 class="fw-bold text-primary">3,000+</h2>
+                        <p class="text-muted small uppercase">Claim Disputes Solved</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h2 class="fw-bold text-primary">100%</h2>
+                        <p class="text-muted small uppercase">HIPAA Compliant Security</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="container my-5 py-5" id="features">
+            <div class="text-center mb-5">
+                <h2 class="fw-extrabold">Complete Claims Intelligence Suite</h2>
+                <p class="text-muted">Save thousands in medical out-of-pocket costs with automated checks.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="claim-card text-start h-100">
+                        <div class="claim-card-icon"><i class="fas fa-message"></i></div>
+                        <h5 class="fw-bold">Llama-Powered Chat</h5>
+                        <p class="text-muted small">Ask policy limits, explain waiting periods, or get translations for pre-authorization terms instantly.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="claim-card text-start h-100">
+                        <div class="claim-card-icon"><i class="fas fa-search-plus"></i></div>
+                        <h5 class="fw-bold">OCR & PDF Audit</h5>
+                        <p class="text-muted small">Upload PDFs, doctor sheets, or screenshots. Our models parse details and detect missing fields instantly.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="claim-card text-start h-100">
+                        <div class="claim-card-icon"><i class="fas fa-list-check"></i></div>
+                        <h5 class="fw-bold">Checklist Engine</h5>
+                        <p class="text-muted small">Generate customized, downloadable PDF checklist sheets tailored for cashless or reimbursement requests.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Policy Comparison Calculator -->
+        <section class="container my-5 py-5 border-top" id="compare">
+            <div class="text-center mb-5">
+                <h2 class="fw-extrabold">Compare Policy Coverage Side-by-Side</h2>
+                <p class="text-muted">Enter key parameters to evaluate which health plan offers the best claim outcomes.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="claim-card">
+                        <h5 class="fw-bold border-bottom pb-2 mb-3">Input Plan Dues</h5>
+                        <form id="compareForm" onsubmit="event.preventDefault(); runCompare();">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Plan A: Sum Insured</label>
+                                <input type="text" id="si_a" class="form-control rounded-3" value="$10,000">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Plan A: Co-payment %</label>
+                                <input type="number" id="copay_a" class="form-control rounded-3" value="0">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Plan B: Sum Insured</label>
+                                <input type="text" id="si_b" class="form-control rounded-3" value="$15,000">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Plan B: Co-payment %</label>
+                                <input type="number" id="copay_b" class="form-control rounded-3" value="10">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill">Execute Comparison</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="claim-card h-100 bg-white shadow-sm border border-light">
+                        <h5 class="fw-bold border-bottom pb-2 mb-3">Comparison Summary</h5>
+                        <div id="compareResult" class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Benefit Category</th>
+                                        <th>Plan A Details</th>
+                                        <th>Plan B Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sum Insured</td>
+                                        <td id="res_si_a" class="fw-medium text-dark">$10,000</td>
+                                        <td id="res_si_b" class="fw-medium text-dark">$15,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Co-payment Clause</td>
+                                        <td id="res_copay_a" class="text-success">0% (Insurer pays 100%)</td>
+                                        <td id="res_copay_b" class="text-warning">10% (You share 10%)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Deductible Cap</td>
+                                        <td>$250</td>
+                                        <td>$0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Restoration Benefit</td>
+                                        <td class="text-success">Available (100%)</td>
+                                        <td class="text-danger">Not Available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="bg-white border-top border-bottom py-5">
+            <div class="container my-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">ClaimBuddy Success Stories</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card border-0 p-4 shadow-sm bg-light">
+                            <p class="text-muted italic">"I uploaded my discharge bill which had some incorrect codes. ClaimBuddy flagged the issue, allowing me to fix it at the hospital desk prior to submission. Saved me $2,300!"</p>
+                            <h6 class="fw-bold m-0 mt-3">Sarah Mitchell</h6>
+                            <small class="text-primary">Corporate Policy Holder</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 p-4 shadow-sm bg-light">
+                            <p class="text-muted italic">"The document checklist tool is brilliant. I knew exactly what cancelled cheques, bank passbooks, and claim forms to submit. The claim was settled in just 8 days!"</p>
+                            <h6 class="fw-bold m-0 mt-3">Rajesh Kumar</h6>
+                            <small class="text-primary">Reimbursement Claimant</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 p-4 shadow-sm bg-light">
+                            <p class="text-muted italic">"Having the AI explain co-payment limitations saved me from choosing the wrong family plan during renewal. Truly an essential insurance buddy."</p>
+                            <h6 class="fw-bold m-0 mt-3">Michael Brooks</h6>
+                            <small class="text-primary">Independent Consultant</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="container my-5 py-5" id="about">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2 class="fw-extrabold mb-4">Empowering Policyholders through AI Literacy</h2>
+                    <p class="text-muted">
+                        Health insurance is filled with dense jargon, confusing rules, and complex exclusions. We built ClaimBuddy to bridge this gap. Our tools help demystify terms, identify claim roadblocks, and keep insurers accountable.
+                    </p>
+                    <p class="text-muted">
+                        All document analytics are executed locally and run with high encryption, ensuring health records remain confidential.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">What is cashless vs. reimbursement?</button></h2>
+                            <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Cashless claims are settled directly with network hospitals. Reimbursement claims require you to pay upfront and file a refund claim afterwards.</div></div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">Does this app sell insurance plans?</button></h2>
+                            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">No, ClaimBuddy is purely an educational AI assistant that audits your documents and explains policy clauses. We have no affiliation with any insurance provider.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="container my-5 py-5 border-top" id="contact">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="fw-extrabold">Have a Complex Claim Question?</h2>
+                    <p class="text-muted mb-5">Drop us a line and our insurance compliance team will get back to you.</p>
+                    <form action="{{ url_for('contact_submit') }}" method="POST" class="text-start bg-white p-4 shadow-sm rounded-4 border">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Name</label>
+                                <input type="text" name="name" class="form-control rounded-3" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Email</label>
+                                <input type="email" name="email" class="form-control rounded-3" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Subject</label>
+                                <input type="text" name="subject" class="form-control rounded-3" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Message</label>
+                                <textarea name="message" class="form-control rounded-3" rows="4" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5 border-top">
+        <div class="container text-center">
+            <p class="m-0 small text-muted">&copy; 2026 ClaimBuddy AI Insurance Claims Compliance. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & Custom scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <script>
+        function runCompare() {
+            var siA = document.getElementById("si_a").value;
+            var copayA = document.getElementById("copay_a").value;
+            var siB = document.getElementById("si_b").value;
+            var copayB = document.getElementById("copay_b").value;
+            
+            document.getElementById("res_si_a").innerText = siA;
+            document.getElementById("res_si_b").innerText = siB;
+            document.getElementById("res_copay_a").innerText = copayA + "% (You share " + copayA + "%)";
+            document.getElementById("res_copay_b").innerText = copayB + "% (You share " + copayB + "%)";
+        }
+    </script>
+</body>
+</html>
